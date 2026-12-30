@@ -150,34 +150,34 @@ services:
 
 
   # PROCESSING SERVICE
-  # processing-service:
-  #   build:
-  #     context: ./services/processing-service
-  #     dockerfile: Dockerfile
+  processing-service:
+    build:
+      context: ./services/processing-service
+      dockerfile: Dockerfile
 
-  #   container_name: streamforge-processing
-  #   restart: unless-stopped
+    container_name: streamforge-processing
+    restart: unless-stopped
 
-  #   env_file:
-  #     - .env
+    env_file:
+      - .env
 
-  #   environment:
-  #     SPRING_APPLICATION_NAME: ${PROCESSING_APP_NAME}
-  #     SERVER_PORT: 8082
+    environment:
+      SPRING_APPLICATION_NAME: ${PROCESSING_APP_NAME}
+      SERVER_PORT: 8082
 
-  #   ports:
-  #     - "${PROCESSING_SERVER_PORT:-8082}:8082"
+    ports:
+      - "${PROCESSING_SERVER_PORT:-8082}:8082"
 
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
-  #     redis:
-  #       condition: service_healthy
-  #     kafka:
-  #       condition: service_started
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_started
 
-  #   networks:
-  #     - streamforge-network
+    networks:
+      - streamforge-network
 
 
 # NETWORKS
