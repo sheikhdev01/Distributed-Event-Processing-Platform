@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
     env_file:
-      - .env
+      - .env.docker
 
     environment:
       SPRING_APPLICATION_NAME: ${INGESTION_APP_NAME}
@@ -159,7 +159,7 @@ services:
     restart: unless-stopped
 
     env_file:
-      - .env
+      - .env.docker
 
     environment:
       SPRING_APPLICATION_NAME: ${PROCESSING_APP_NAME}
